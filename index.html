@@ -48,7 +48,9 @@
   .sound.on .dot { background: var(--red); animation: blink 1s steps(2) infinite; }
   @keyframes blink { 50% { opacity: .2; } }
 
-  nav.tabs { display: flex; gap: .4rem; flex-wrap: wrap; border-bottom: 3px solid var(--ink); }
+  nav.tabs { display: flex; gap: .2rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-bottom: 3px solid var(--ink); }
+  nav.tabs button { flex: none; }
+  @media (max-width: 520px) { nav.tabs button { padding: .7rem .75rem .6rem; font-size: 1rem; } }
   nav.tabs button { border: 0; background: transparent; padding: .8rem 1.1rem .7rem; font-family: var(--display); font-size: 1.15rem; letter-spacing: .03em; text-transform: uppercase; border-radius: 10px 10px 0 0; color: var(--muted); }
   nav.tabs button[aria-selected="true"] { background: var(--ink); color: var(--yellow); }
   nav.tabs button:hover:not([aria-selected="true"]) { color: var(--ink); background: #e9e3d6; }
@@ -147,7 +149,23 @@
   .dust { position: fixed; z-index: 60; width: 6px; height: 6px; border-radius: 50%; background: #b8ad97; pointer-events: none; animation: dust .6s ease-out forwards; }
   @keyframes dust { to { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; } }
 
+  /* Memnuniyet bandı: altta sabit, büyük, kayar */
+  .happy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--ink); color: var(--bg); border-top: 4px solid var(--yellow);
+    overflow: hidden; white-space: nowrap; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .happy-k { position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 1rem 0 max(16px, env(safe-area-inset-left, 0px));
+    background: var(--yellow); color: var(--ink); font-family: var(--display); font-size: 1.05rem; text-transform: uppercase; letter-spacing: .04em; line-height: 1.05;
+    box-shadow: 14px 0 18px var(--ink); }
+  .happy-track { display: inline-flex; padding-left: 100%; animation: happy 60s linear infinite; }
+  .happy:hover .happy-track { animation-play-state: paused; }
+  .happy-i { display: inline-grid; padding: .55rem 2.6rem .6rem 0; line-height: 1.05; }
+  .happy-i b { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 4vw, 2.3rem); text-transform: uppercase; letter-spacing: .02em; color: #fff; }
+  .happy-i b em { font-style: normal; color: var(--yellow); margin-left: .6rem; font-size: .7em; letter-spacing: .1em; }
+  .happy-i span { font-family: var(--narrow); font-weight: 700; font-size: .92rem; color: #cfc8b8; }
+  @keyframes happy { to { transform: translateX(-100%); } }
+  body { padding-bottom: 7rem; }
+
   @media (prefers-reduced-motion: reduce) {
+    .happy-track { animation: none; padding-left: 9rem; }
     .ticker div, .sound.on .dot, .done .stamp, .legal-card { animation: none; }
     .ticker div { padding-left: 0; }
     .prod, .prod .pic svg { transition: none; }
@@ -202,6 +220,8 @@
     <span>Bu site bir şakadır. Hiçbir ürün satılmaz, hiçbir randevu kaydedilmez.</span>
   </footer>
 </div>
+
+<aside class="happy" aria-label="Memnun müşterilerimiz"><span class="happy-k">Memnun<br>müşteriler</span><div class="happy-track" id="happy"></div></aside>
 
 <div class="legal" id="legal" role="dialog" aria-modal="true" aria-labelledby="legal-h">
   <div class="legal-card">
@@ -451,6 +471,18 @@ var Drill = (function () {
 
   var start = (location.hash || "").slice(1);
   if (["urunler", "hizmetler", "randevu"].indexOf(start) >= 0) show(start);
+
+  // Memnuniyet bandı: her açılışta yorumlar rastgele dağıtılır
+  var HAPPY = ["Serhat U.", "Hamza K.", "Tarık Y.", "Ege E.", "Ozan Ege A."];
+  var SAYS = ["Usta çok titiz, tavsiye ederim", "Galoşla girdi, arkasını süpürdü", "Gece 03.00'te bile geldi", "Montaj sağlam, hâlâ sallanmıyor",
+    "Fiyat performans çok iyi", "Söz verdiği saatte kapıdaydı", "Hiç toz bırakmadı", "Bu ay 3. randevumu aldım", "Tıkanıklık tek seferde açıldı",
+    "Çok sessiz çalıştı, komşular duymadı", "Kahvesini içti, işini yaptı, gitti", "Tekrar çağıracağım"];
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var says = shuffle(SAYS), list = shuffle(HAPPY).concat(shuffle(HAPPY));
+  document.getElementById("happy").innerHTML = list.map(function (n, i) {
+    var stars = Math.random() < 0.75 ? "★★★★★" : "★★★★☆";
+    return '<span class="happy-i"><b>' + esc(n) + '<em>' + stars + '</em></b><span>' + esc(says[i % says.length]) + '</span></span>';
+  }).join("");
 
   // Yasal bilgilendirme + ses
   var legal = document.getElementById("legal");

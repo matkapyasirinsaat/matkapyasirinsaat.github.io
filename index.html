@@ -189,6 +189,41 @@
   .gift-card .fine { position: relative; }
   .gift-card .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
 
+  /* Sorun tespiti */
+  .diag { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+  @media (max-width: 760px) { .diag { grid-template-columns: 1fr; } }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: 1rem; }
+  .mode { border: 2px solid var(--ink); border-radius: 14px; background: var(--card); padding: .9rem .8rem; text-align: left; display: grid; gap: .25rem; }
+  .mode b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; text-transform: uppercase; line-height: 1; }
+  .mode span { font-size: .82rem; color: var(--muted); line-height: 1.35; }
+  .mode[aria-pressed="true"] { background: var(--ink); color: var(--yellow); }
+  .mode[aria-pressed="true"] span { color: #d9d2c2; }
+  .drop { display: grid; place-items: center; text-align: center; gap: .5rem; min-height: 15rem; padding: 1.4rem; border: 3px dashed var(--ink); border-radius: 16px; background: repeating-linear-gradient(-45deg, #fffbea 0 14px, #fff6d6 14px 28px); }
+  .drop.over { background: #ffe9a3; }
+  .drop .ic { font-size: 2.6rem; line-height: 1; }
+  .drop h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.6rem; text-transform: uppercase; line-height: 1.05; }
+  .drop p { margin: 0; color: var(--muted); font-size: .88rem; max-width: 22rem; }
+  .drop label.btn { display: inline-block; }
+  .shot { position: relative; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: #222; }
+  .shot img { display: block; width: 100%; max-height: 22rem; object-fit: contain; }
+  .scan { position: absolute; left: 0; right: 0; height: 4px; background: var(--yellow); box-shadow: 0 0 18px 6px rgba(255,196,0,.6); top: 0; animation: scan 1.1s ease-in-out infinite alternate; }
+  @keyframes scan { to { top: calc(100% - 4px); } }
+  .shot .tag { position: absolute; left: .6rem; top: .6rem; background: var(--ink); color: var(--yellow); font-family: var(--narrow); font-weight: 700; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .5rem; border-radius: 6px; }
+  .report h3 { margin: 0 0 .6rem; }
+  .report .verdict { font-family: var(--display); font-weight: 400; font-size: 1.8rem; line-height: 1.05; text-transform: uppercase; margin: 0 0 .8rem; }
+  .meter { height: 14px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: #eee8dc; margin: .2rem 0 .3rem; }
+  .meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--yellow), var(--red)); }
+  .report dl { margin: .8rem 0 1rem; display: grid; gap: .5rem; }
+  .report dl div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--line); padding-bottom: .4rem; }
+  .report dt { color: var(--muted); font-size: .9rem; }
+  .report dd { margin: 0; font-weight: 800; text-align: right; }
+  .note { background: #fff8dc; border-left: 5px solid var(--yellow); padding: .7rem .8rem; font-style: italic; margin: 0 0 1rem; }
+  .report .btn { width: 100%; margin-top: .4rem; }
+  .report .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+  .steps { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; }
+  .steps li::marker { font-family: var(--display); color: var(--orange); }
+  @media (prefers-reduced-motion: reduce) { .scan { animation: none; top: 50%; } }
+
   /* Memnuniyet bandı: altta sabit, büyük, kayar */
   .happy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--ink); color: var(--bg); border-top: 4px solid var(--yellow);
     overflow: hidden; white-space: nowrap; padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -227,6 +262,7 @@
   <nav class="tabs" role="tablist" aria-label="Bölümler">
     <button role="tab" id="t-urunler" aria-controls="urunler" aria-selected="true" type="button">Ürünler</button>
     <button role="tab" id="t-hizmetler" aria-controls="hizmetler" aria-selected="false" type="button">Hizmetlerimiz</button>
+    <button role="tab" id="t-tespit" aria-controls="tespit" aria-selected="false" type="button">Sorun tespiti</button>
     <button role="tab" id="t-randevu" aria-controls="randevu" aria-selected="false" type="button">Randevu</button>
   </nav>
 
@@ -238,6 +274,35 @@
   <section class="panel" id="hizmetler" role="tabpanel" aria-labelledby="t-hizmetler" hidden>
     <div class="ph"><h2>Hizmetlerimiz</h2><p>Eve servis. Temiz iş, sessiz giriş, sessiz çıkış. Keşif ücretsiz.</p></div>
     <div class="svc" id="svc"></div>
+  </section>
+
+  <section class="panel" id="tespit" role="tabpanel" aria-labelledby="t-tespit" hidden>
+    <div class="ph"><h2>Sorun tespiti</h2><p>Deliğin mi genişledi, duvarın mı çatladı? Usta kapına gelsin ya da fotoğrafı at, uzaktan bakalım.</p></div>
+    <div class="modes" id="modes">
+      <button class="mode" type="button" data-mode="uzak" aria-pressed="true"><b>📸 Uzaktan tespit</b><span>Fotoğrafı at, Yasir Usta 10 saniyede baksın. Ücretsiz.</span></button>
+      <button class="mode" type="button" data-mode="kapi" aria-pressed="false"><b>🚪 Kapıda tespit</b><span>Usta gelir, yerinde bakar, el feneriyle. Keşif ücretsiz.</span></button>
+    </div>
+    <div class="diag" id="diag-uzak">
+      <div>
+        <div class="drop" id="drop">
+          <span class="ic" aria-hidden="true">🕳️</span>
+          <h3>Deliğinin ya da duvarının fotoğrafını at</h3>
+          <p>Yakından, ışıklı çek. Fotoğraf hiçbir yere yüklenmez, sadece senin ekranında kalır.</p>
+          <label class="btn" for="diag-file">Fotoğraf seç</label>
+          <input id="diag-file" type="file" accept="image/*" hidden>
+        </div>
+        <div class="shot" id="shot" hidden><img id="shot-img" alt="Gönderdiğin fotoğraf"><span class="tag" id="shot-tag">Taranıyor…</span><span class="scan" id="scan" aria-hidden="true"></span></div>
+      </div>
+      <div class="box report" id="report" aria-live="polite">
+        <h3>Nasıl çalışır?</h3>
+        <ol class="steps"><li>Sorunlu yerin fotoğrafını çek.</li><li>Yasir Usta ekranın başında bakar, ölçer, kafa sallar.</li><li>Rapor gelir: ne lazım, ne kadar sürer, hangi alet.</li><li>Beğenirsen tek tıkla randevu.</li></ol>
+      </div>
+    </div>
+    <div class="box" id="diag-kapi" hidden>
+      <h3>Kapıda tespit</h3>
+      <p style="margin:0 0 1rem">Yasir Usta gelir, galoşları giyer, el fenerini yakar, duvarı dinler. Tespit ücretsiz, iş çıkarsa aynı gün başlar.</p>
+      <button class="btn big" type="button" id="kapi-book">Kapıda tespit randevusu al</button>
+    </div>
   </section>
 
   <section class="panel" id="randevu" role="tabpanel" aria-labelledby="t-randevu" hidden>
@@ -562,7 +627,63 @@ var Drill = (function () {
   renderBook();
 
   var start = (location.hash || "").slice(1).split("?")[0];
-  if (["urunler", "hizmetler", "randevu"].indexOf(start) >= 0) show(start);
+  if (["urunler", "hizmetler", "tespit", "randevu"].indexOf(start) >= 0) show(start);
+
+  // Sorun tespiti
+  OPTIONS.push("Kapıda tespit");
+  var DIAG = [
+    { v: "Kılcal çatlak. Panik yok.", lvl: 22, svc: "Duvar delme", t: "20 dk", tool: "Delgeç + macun", n: "Bu çatlak gülümsüyor. Biraz macun, biraz sevgi." },
+    { v: "Delik genişlemiş.", lvl: 64, svc: "Duvar delme", t: "45 dk", tool: "Hilti, 8'lik uç", n: "Dübel artık tutmuyor. Bir boy büyüğüne geçeceğiz." },
+    { v: "Duvar nem almış.", lvl: 58, svc: "Kanal açma", t: "1,5 saat", tool: "Keski + zımpara", n: "Bu duvar ağlıyor. Önce derdini dinleyeceğiz, sonra kurutacağız." },
+    { v: "Dübel yerinden oynamış.", lvl: 47, svc: "Montaj", t: "30 dk", tool: "Akülü matkap", n: "Biri buraya fazla yüklenmiş. Kimseyi suçlamıyorum." },
+    { v: "Acil müdahale gerekli.", lvl: 91, svc: "Duvar delme", t: "Hemen", tool: "Hilti + Yasir", n: "Fotoğrafa bakınca çayımı bıraktım. Yoldayım sayılır." },
+    { v: "Sıva kabarmış.", lvl: 39, svc: "Kanal açma", t: "1 saat", tool: "Keski + mala", n: "Altında bir şey saklanıyor. Kazıyınca göreceğiz." },
+    { v: "Her şey yolunda görünüyor.", lvl: 8, svc: "Montaj", t: "10 dk", tool: "Tornavida", n: "Bu duvar senden daha sağlıklı. Yine de bir uğrayayım mı?" },
+    { v: "Vida yalama olmuş.", lvl: 52, svc: "Montaj", t: "25 dk", tool: "Kerpeten + yeni vida", n: "Fazla sıkmışlar. Sevgi de vida da ölçülü olmalı." },
+    { v: "Boru sesi geliyor.", lvl: 71, svc: "Kanal açma", t: "2 saat", tool: "Keski + el feneri", n: "Fotoğraftan bile duydum. Bu duvarın içinde bir şeyler dönüyor." },
+    { v: "Eski delik, yeni sorun.", lvl: 45, svc: "Duvar delme", t: "40 dk", tool: "Matkap + dolgu", n: "Önce eskiyi kapatacağız, sonra yenisini doğru yere açacağız." }
+  ];
+  var lastD = -1, diagSvc = "Duvar delme";
+  var modes = document.getElementById("modes"), diagUzak = document.getElementById("diag-uzak"), diagKapi = document.getElementById("diag-kapi");
+  modes.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-mode]"); if (!b) return;
+    var m = b.getAttribute("data-mode");
+    Array.prototype.forEach.call(modes.querySelectorAll("[data-mode]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    diagUzak.hidden = m !== "uzak"; diagKapi.hidden = m !== "kapi";
+  });
+  document.getElementById("kapi-book").addEventListener("click", function () { state.what = "Kapıda tespit"; state.price = 0; state.done = false; renderBook(); show("randevu"); });
+  var dfile = document.getElementById("diag-file"), drop = document.getElementById("drop"), shot = document.getElementById("shot"), shotImg = document.getElementById("shot-img"),
+      shotTag = document.getElementById("shot-tag"), scan = document.getElementById("scan"), report = document.getElementById("report");
+  function diagnose(f) {
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { report.innerHTML = '<h3>Tespit raporu</h3><p class="verdict">Bu fotoğraf değil.</p><p>Usta sadece fotoğrafa bakar. Bir daha dene.</p>'; return; }
+    shotImg.src = URL.createObjectURL(f);
+    drop.hidden = true; shot.hidden = false; scan.hidden = false; shotTag.textContent = "Taranıyor…";
+    var msgs = ["Usta gözlüğünü taktı…", "Su terazisi kuruluyor…", "Duvara kulak verildi…", "Dübel çapı ölçülüyor…"], k = 0;
+    report.innerHTML = '<h3>Tespit raporu</h3><p class="verdict" id="wait">' + msgs[0] + '</p><div class="meter"><i style="width:0%;transition:width 2.6s linear" id="prog"></i></div>';
+    requestAnimationFrame(function () { var pr = document.getElementById("prog"); if (pr) pr.style.width = "100%"; });
+    var iv = setInterval(function () { k++; var w = document.getElementById("wait"); if (w && k < msgs.length) w.textContent = msgs[k]; }, 650);
+    setTimeout(function () {
+      clearInterval(iv);
+      var i; do { i = Math.floor(Math.random() * DIAG.length); } while (i === lastD && DIAG.length > 1); lastD = i;
+      var d = DIAG[i]; diagSvc = d.svc;
+      scan.hidden = true; shotTag.textContent = "Tespit edildi ✓";
+      report.innerHTML = '<h3>Tespit raporu · Uzaktan</h3><p class="verdict">' + esc(d.v) + '</p>' +
+        '<div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)"><span>Hasar seviyesi</span><span>%' + d.lvl + '</span></div><div class="meter"><i style="width:' + d.lvl + '%"></i></div>' +
+        '<dl><div><dt>Önerilen hizmet</dt><dd>' + esc(d.svc) + '</dd></div><div><dt>Tahmini süre</dt><dd>' + esc(d.t) + '</dd></div><div><dt>Gereken alet</dt><dd>' + esc(d.tool) + '</dd></div><div><dt>Tespit ücreti</dt><dd>Ücretsiz</dd></div></dl>' +
+        '<p class="note">Usta notu: ' + esc(d.n) + '</p>' +
+        '<button class="btn big" type="button" id="diag-book">' + esc(d.svc) + ' randevusu al</button><button class="btn ghost" type="button" id="diag-again">Başka fotoğraf at</button>';
+    }, 2700);
+  }
+  dfile.addEventListener("change", function () { var f = dfile.files && dfile.files[0]; dfile.value = ""; diagnose(f); });
+  ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) { var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; diagnose(f); });
+  report.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.id === "diag-book") { state.what = diagSvc; state.price = 0; state.done = false; renderBook(); show("randevu"); }
+    else if (b.id === "diag-again") { shot.hidden = true; drop.hidden = false; dfile.click(); }
+  });
 
   // Memnuniyet bandı: her açılışta yorumlar rastgele dağıtılır
   var HAPPY = ["Serhat U.", "Hamza K.", "Tarık Y.", "Ege E.", "Ozan Ege A."];

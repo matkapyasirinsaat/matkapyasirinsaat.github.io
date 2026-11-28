@@ -149,6 +149,46 @@
   .dust { position: fixed; z-index: 60; width: 6px; height: 6px; border-radius: 50%; background: #b8ad97; pointer-events: none; animation: dust .6s ease-out forwards; }
   @keyframes dust { to { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; } }
 
+  /* Kimin için + hediye */
+  .who-for { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin-bottom: 1.1rem; }
+  .who-for button { border: 2px solid var(--ink); background: var(--card); border-radius: 12px; padding: .6rem .5rem; font-weight: 800; font-size: .95rem; display: grid; line-height: 1.2; }
+  .who-for button small { font-weight: 500; font-size: .72rem; color: var(--muted); }
+  .who-for button[aria-pressed="true"] { background: var(--ink); color: var(--yellow); }
+  .who-for button[aria-pressed="true"] small { color: #d9d2c2; }
+  .names { display: grid; gap: .6rem; margin-bottom: 1.1rem; padding: .9rem; border: 2px dashed var(--orange); border-radius: 12px; background: #fff6ee; }
+  .names label { display: grid; gap: .25rem; font-family: var(--narrow); font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .names input { font: inherit; font-size: 1.05rem; text-transform: none; letter-spacing: 0; color: var(--ink); padding: .6rem .75rem; border: 2px solid var(--ink); border-radius: 10px; background: #fff; }
+  .names input:focus-visible { outline: 3px solid var(--orange); outline-offset: 1px; }
+  .chips button:disabled { opacity: .5; text-decoration: line-through; }
+  .gift-done .stamp { color: var(--orange); border-color: var(--orange); }
+  .gift-line { font-size: 1.15rem; font-weight: 800; line-height: 1.35; margin: .4rem 0 .8rem; }
+  .linkrow { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .linkrow .btn { flex: 1 0 100%; }
+  .linkrow input { flex: 1 0 100%; min-width: 0; font: inherit; font-size: .8rem; padding: .55rem .6rem; border: 2px solid var(--ink); border-radius: 10px; background: #faf8f3; color: var(--ink); }
+  .share { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+  .share a, .share button { border: 2px solid var(--ink); border-radius: 10px; padding: .55rem .8rem; background: #fff; font-weight: 800; font-size: .88rem; text-decoration: none; color: var(--ink); }
+  .share a.wa { background: #25d366; color: #fff; border-color: #128c4a; }
+
+  /* Tükendi */
+  .svc article.soldout { background: #f1ece2; }
+  .svc article.soldout h3, .svc article.soldout p, .svc article.soldout ul { opacity: .55; }
+  .sold-stamp { position: absolute; top: 2.2rem; right: -.4rem; font-family: var(--display); font-size: 1.6rem; color: var(--red); border: 4px solid var(--red); border-radius: 8px; padding: .1rem .7rem; transform: rotate(12deg); background: rgba(255,255,255,.7); letter-spacing: .04em; }
+  .svc .foot .sold-thanks { text-transform: none; font-family: var(--narrow); font-weight: 700; font-size: .9rem; color: var(--red); line-height: 1.3; }
+
+  /* Hediye açılış kartı */
+  .gift { position: fixed; inset: 0; z-index: 55; display: grid; place-items: center; padding: 1.2rem max(16px, env(safe-area-inset-right, 0px)) 1.2rem max(16px, env(safe-area-inset-left, 0px)); background: rgba(29, 29, 27, .78); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .gift-card { position: relative; width: min(28rem, 100%); max-height: calc(100vh - 2.4rem); overflow-y: auto; background: var(--card); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 var(--orange); text-align: center; padding: 2.4rem 1.4rem 1.4rem; animation: up .4s ease-out; }
+  .gift-card::before { content: ""; position: absolute; left: calc(50% - 14px); top: 0; bottom: 0; width: 28px; background: var(--orange); opacity: .14; }
+  .gift-bow { font-size: 3.4rem; line-height: 1; display: block; margin-bottom: .4rem; animation: bow 1.6s ease-in-out infinite; }
+  @keyframes bow { 50% { transform: rotate(-8deg) scale(1.08); } }
+  .gift-k { font-family: var(--narrow); font-weight: 700; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--orange); margin: 0; }
+  .gift-h { position: relative; font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.05; text-transform: uppercase; margin: .4rem 0 .9rem; }
+  .gift-h em { font-style: normal; color: var(--orange); }
+  .gift-meta { position: relative; display: grid; gap: .3rem; margin: 0 0 1rem; padding: .8rem; border: 2px dashed var(--ink); border-radius: 12px; background: #fff8dc; font-weight: 600; }
+  .gift-card .btn { position: relative; width: 100%; margin-top: .4rem; }
+  .gift-card .fine { position: relative; }
+  .gift-card .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+
   /* Memnuniyet bandı: altta sabit, büyük, kayar */
   .happy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--ink); color: var(--bg); border-top: 4px solid var(--yellow);
     overflow: hidden; white-space: nowrap; padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -166,6 +206,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .happy-track { animation: none; padding-left: 9rem; }
+    .gift-bow, .gift-card { animation: none; }
     .ticker div, .sound.on .dot, .done .stamp, .legal-card { animation: none; }
     .ticker div { padding-left: 0; }
     .prod, .prod .pic svg { transition: none; }
@@ -203,6 +244,12 @@
     <div class="ph"><h2>Randevu al</h2><p>Eve hizmet. Günün her saati Usta Yasir yolda. Dolu saatler kapanmıştır.</p></div>
     <div class="book">
       <div class="box">
+        <h3>Kimin için?</h3>
+        <div class="who-for" id="who-for"></div>
+        <div class="names" id="names" hidden>
+          <label>Senin adın (hediye kartında yazacak)<input id="from-name" type="text" maxlength="24" autocomplete="off" placeholder="Örn. Bahadır"></label>
+          <label>Arkadaşının adı (isteğe bağlı)<input id="to-name" type="text" maxlength="24" autocomplete="off" placeholder="Örn. Ece"></label>
+        </div>
         <h3>Ne lazım?</h3>
         <div class="chips" id="what"></div>
         <h3>Hangi gün?</h3>
@@ -222,6 +269,8 @@
 </div>
 
 <aside class="happy" aria-label="Memnun müşterilerimiz"><span class="happy-k">Memnun<br>müşteriler</span><div class="happy-track" id="happy"></div></aside>
+
+<div class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="gift-h" hidden></div>
 
 <div class="legal" id="legal" role="dialog" aria-modal="true" aria-labelledby="legal-h">
   <div class="legal-card">
@@ -411,10 +460,12 @@ var Drill = (function () {
     state.what = p.n; state.price = p.p; renderBook(); show("randevu");
   });
 
-  // Hizmetler
+  // Hizmetler (biri tükendi)
+  var SOLDOUT = "Tıkanıklık giderme";
   document.getElementById("svc").innerHTML = SERVICES.map(function (s, i) {
-    return '<article><span class="num">0' + (i + 1) + '</span><h3>' + esc(s.n) + '</h3><p>' + esc(s.d) + '</p><ul>' + s.l.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
-      '</ul><div class="foot"><span>Keşif ücretsiz</span><button class="btn" type="button" data-s="' + i + '">Randevu al</button></div></article>';
+    var sold = s.n === SOLDOUT;
+    return '<article' + (sold ? ' class="soldout"' : '') + '><span class="num">0' + (i + 1) + '</span>' + (sold ? '<span class="sold-stamp">TÜKENDİ</span>' : '') + '<h3>' + esc(s.n) + '</h3><p>' + esc(s.d) + '</p><ul>' + s.l.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
+      '</ul><div class="foot">' + (sold ? '<span class="sold-thanks">Bu ayın kontenjanı doldu. Yoğun ilgiden dolayı teşekkür ederiz.</span>' : '<span>Keşif ücretsiz</span><button class="btn" type="button" data-s="' + i + '">Randevu al</button>') + '</div></article>';
   }).join("");
   document.getElementById("svc").addEventListener("click", function (e) {
     var b = e.target.closest("[data-s]"); if (!b) return;
@@ -424,7 +475,7 @@ var Drill = (function () {
   // Randevu
   var DAYN = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"], MON = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
   var today = new Date(); today.setHours(0, 0, 0, 0);
-  var state = { what: "Duvar delme", price: 0, day: 0, hour: null, done: false };
+  var state = { what: "Duvar delme", price: 0, day: 0, hour: null, done: false, gift: false, from: "", to: "" };
   var booked = {};
   function bookedFor(d) {
     if (booked[d]) return booked[d];
@@ -433,14 +484,33 @@ var Drill = (function () {
     return (booked[d] = s);
   }
   function hh(h) { return (h < 10 ? "0" : "") + h + ":00"; }
+  function isoDate(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  var LONGMON = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  function part(h) { return h < 6 ? "gece" : h < 12 ? "sabah" : h < 18 ? "öğleden sonra" : "akşam"; }
+  function ek(h) { // 03.00'te, 06.00'da, 10.00'da, 20.00'de
+    var u = h % 10, t = h - u, m = { 0: "da", 1: "de", 2: "de", 3: "te", 4: "te", 5: "te", 6: "da", 7: "de", 8: "de", 9: "da" };
+    if (u === 0) return h === 0 ? "da" : t === 10 ? "da" : "de";
+    return m[u];
+  }
+  function giftSentence(o) {
+    var p = String(o.date).split("-"), when = p.length === 3 ? (+p[2]) + " " + LONGMON[+p[1] - 1] + " " : "";
+    var h = Math.max(0, Math.min(23, +o.hour || 0)), hs = ("0" + h).slice(-2) + ".00";
+    return (o.to ? o.to + ", " : "") + o.from + " sana " + when + part(h) + " " + hs + "'" + ek(h) + " " + String(o.what).toLocaleLowerCase("tr") + " hediye etti.";
+  }
   function dayDate(i) { var d = new Date(today); d.setDate(d.getDate() + i); return d; }
   function dayLabel(i) { var d = dayDate(i); return (i === 0 ? "Bugün" : i === 1 ? "Yarın" : DAYN[d.getDay()]) + ", " + d.getDate() + " " + MON[d.getMonth()]; }
 
+  var whoFor = document.getElementById("who-for"), names = document.getElementById("names"),
+      fromIn = document.getElementById("from-name"), toIn = document.getElementById("to-name");
+  fromIn.addEventListener("input", function () { state.from = fromIn.value; renderSummary(); });
+  toIn.addEventListener("input", function () { state.to = toIn.value; });
   var what = document.getElementById("what"), days = document.getElementById("days"), slots = document.getElementById("slots"), summary = document.getElementById("summary");
   var OPTIONS = SERVICES.map(function (s) { return s.n; });
   function renderBook() {
     var opts = OPTIONS.slice(); if (opts.indexOf(state.what) < 0) opts.unshift(state.what);
-    what.innerHTML = opts.map(function (o) { return '<button type="button" data-w="' + esc(o) + '" aria-pressed="' + (o === state.what) + '">' + esc(o) + "</button>"; }).join("");
+    what.innerHTML = opts.map(function (o) { var sold = o === SOLDOUT; return '<button type="button" data-w="' + esc(o) + '" aria-pressed="' + (o === state.what) + '"' + (sold ? ' disabled title="Yoğun ilgiden dolayı teşekkür ederiz"' : '') + '>' + esc(o) + (sold ? ' · tükendi' : '') + "</button>"; }).join("");
+    whoFor.innerHTML = '<button type="button" data-for="me" aria-pressed="' + !state.gift + '">Kendim için<small>Usta bana gelsin</small></button><button type="button" data-for="gift" aria-pressed="' + state.gift + '">🎁 Arkadaşım için<small>Hediye et, link gönder</small></button>';
+    names.hidden = !state.gift;
     var dh = ""; for (var i = 0; i < 7; i++) { var d = dayDate(i); dh += '<button type="button" data-d="' + i + '" aria-pressed="' + (i === state.day) + '"><small>' + (i === 0 ? "Bugün" : i === 1 ? "Yarın" : DAYN[d.getDay()]) + "</small>" + d.getDate() + " " + MON[d.getMonth()] + "</button>"; }
     days.innerHTML = dh;
     var bk = bookedFor(state.day), sh = "";
@@ -451,13 +521,29 @@ var Drill = (function () {
     slots.innerHTML = sh;
     renderSummary();
   }
+  function clean(t) { return String(t || "").replace(/\s+/g, " ").trim().slice(0, 24); }
+  function giftLink(o) {
+    var q = new URLSearchParams({ k: o.from, a: o.to || "", i: o.what, g: o.date, s: String(o.hour) });
+    return location.origin + location.pathname + "#hediye?" + q.toString();
+  }
   function renderSummary() {
+    if (state.done && state.gift) {
+      var o = { from: clean(state.from), to: clean(state.to), what: state.what, date: isoDate(dayDate(state.day)), hour: state.hour }, url = giftLink(o);
+      var msg = giftSentence(o);
+      summary.innerHTML = '<div class="done gift-done"><span class="stamp">HEDİYE HAZIR</span><p class="gift-line">' + esc(msg) + '</p><p>Bu linki arkadaşına gönder. Açınca hediyesini görecek.</p>' +
+        '<div class="linkrow"><input id="gift-url" type="text" readonly value="' + esc(url) + '" aria-label="Hediye linki"><button class="btn" type="button" id="copy">Kopyala</button></div>' +
+        '<div class="share"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg + " 🎁 " + url) + '">WhatsApp\'ta gönder</a>' + (navigator.share ? '<button type="button" id="nshare">Paylaş</button>' : '') + '<a href="' + esc(url) + '" target="_blank" rel="noopener">Önizle</a></div>' +
+        '<p class="fine">Bu bir şaka sitesidir. Usta gelmez, sadece link gider.</p><button class="btn" type="button" id="again">Yeni randevu</button></div>';
+      return;
+    }
     if (state.done) {
       summary.innerHTML = '<div class="done"><span class="stamp">ONAYLANDI</span><p><b>' + esc(state.what) + '</b></p><p>' + dayLabel(state.day) + ", saat " + hh(state.hour) + '</p><p>Usta Yasir kapında olacak. Galoşları yanında.</p><p class="fine">Bu bir şaka sitesidir. Randevu hiçbir yere kaydedilmedi.</p><button class="btn" type="button" id="again">Yeni randevu</button></div>';
       return;
     }
     summary.innerHTML = '<h3>Randevu özeti</h3><dl><div><dt>İş</dt><dd>' + esc(state.what) + '</dd></div><div><dt>Gün</dt><dd>' + dayLabel(state.day) + '</dd></div><div><dt>Saat</dt><dd>' + (state.hour === null ? "Seçilmedi" : hh(state.hour)) +
-      '</dd></div><div><dt>Ücret</dt><dd>' + (state.price ? money(state.price) + " + işçilik" : "Keşif ücretsiz") + '</dd></div><div><dt>Hizmet</dt><dd>Eve servis</dd></div></dl><button class="btn big" type="button" id="confirm"' + (state.hour === null ? " disabled" : "") + '>Randevuyu onayla</button><p class="fine">Usta galoşla girer, arkasını süpürür. Gizlilik ve hijyen esastır.</p>';
+      '</dd></div><div><dt>Ücret</dt><dd>' + (state.gift ? "Hediye, ödendi" : state.price ? money(state.price) + " + işçilik" : "Keşif ücretsiz") + '</dd></div><div><dt>Kimin için</dt><dd>' + (state.gift ? "🎁 " + esc(clean(state.to) || "Arkadaşın") : "Eve servis") + '</dd></div></dl>' +
+      (state.gift && state.hour !== null && clean(state.from) ? '<p class="fine" style="margin:0 0 .8rem">Önizleme: ' + esc(giftSentence({ from: clean(state.from), to: clean(state.to), what: state.what, date: isoDate(dayDate(state.day)), hour: state.hour })) + '</p>' : '') +
+      '<button class="btn big" type="button" id="confirm"' + (state.hour === null || (state.gift && !clean(state.from)) ? " disabled" : "") + '>' + (state.gift ? "Hediye linkini oluştur" : "Randevuyu onayla") + '</button><p class="fine">' + (state.gift && !clean(state.from) ? "Hediye için kendi adını yaz." : "Usta galoşla girer, arkasını süpürür. Gizlilik ve hijyen esastır.") + '</p>';
   }
   document.getElementById("randevu").addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t || t.disabled) return;
@@ -466,10 +552,16 @@ var Drill = (function () {
     else if (t.hasAttribute("data-h")) { state.hour = +t.getAttribute("data-h"); state.done = false; renderBook(); }
     else if (t.id === "confirm") { state.done = true; bookedFor(state.day).push(state.hour); renderBook(); }
     else if (t.id === "again") { state.done = false; state.hour = null; renderBook(); }
+    else if (t.hasAttribute("data-for")) { state.gift = t.getAttribute("data-for") === "gift"; state.done = false; renderBook(); if (state.gift) fromIn.focus(); }
+    else if (t.id === "copy") {
+      var inp = document.getElementById("gift-url"), ok = function () { t.textContent = "Kopyalandı ✓"; setTimeout(function () { t.textContent = "Kopyala"; }, 1800); };
+      try { navigator.clipboard.writeText(inp.value).then(ok, function () { inp.select(); }); } catch (err) { inp.select(); }
+    }
+    else if (t.id === "nshare") { try { navigator.share({ title: "Matkap Yasir İnşaat", text: summary.querySelector(".gift-line").textContent, url: document.getElementById("gift-url").value }); } catch (err) {} }
   });
   renderBook();
 
-  var start = (location.hash || "").slice(1);
+  var start = (location.hash || "").slice(1).split("?")[0];
   if (["urunler", "hizmetler", "randevu"].indexOf(start) >= 0) show(start);
 
   // Memnuniyet bandı: her açılışta yorumlar rastgele dağıtılır
@@ -478,14 +570,42 @@ var Drill = (function () {
     "Fiyat performans çok iyi", "Söz verdiği saatte kapıdaydı", "Hiç toz bırakmadı", "Bu ay 3. randevumu aldım", "Tıkanıklık tek seferde açıldı",
     "Çok sessiz çalıştı, komşular duymadı", "Kahvesini içti, işini yaptı, gitti", "Tekrar çağıracağım"];
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  var says = shuffle(SAYS), list = shuffle(HAPPY).concat(shuffle(HAPPY));
-  document.getElementById("happy").innerHTML = list.map(function (n, i) {
-    var stars = Math.random() < 0.75 ? "★★★★★" : "★★★★☆";
-    return '<span class="happy-i"><b>' + esc(n) + '<em>' + stars + '</em></b><span>' + esc(says[i % says.length]) + '</span></span>';
+  var FIXED = { "Mert K.": "Çok usta denedim, en iyisi bu" };
+  HAPPY.push("Mert K.");
+  var says = shuffle(SAYS), list = shuffle(HAPPY).concat(shuffle(HAPPY)), si = 0;
+  document.getElementById("happy").innerHTML = list.map(function (n) {
+    var stars = FIXED[n] ? "★★★★★" : Math.random() < 0.75 ? "★★★★★" : "★★★★☆";
+    var say = FIXED[n] || says[si++ % says.length];
+    return '<span class="happy-i"><b>' + esc(n) + '<em>' + stars + '</em></b><span>' + esc(say) + '</span></span>';
   }).join("");
 
-  // Yasal bilgilendirme + ses
-  var legal = document.getElementById("legal");
+  // Hediye linki açılınca
+  var giftBox = document.getElementById("gift"), legal = document.getElementById("legal");
+  function openGift() {
+    var h = location.hash || "", i = h.indexOf("?");
+    if (h.indexOf("#hediye") !== 0 || i < 0) return false;
+    var q = new URLSearchParams(h.slice(i + 1)), o = { from: clean(q.get("k")), to: clean(q.get("a")), what: clean(q.get("i")) || "Duvar delme", date: q.get("g") || "", hour: q.get("s") };
+    if (!o.from) return false;
+    legal.hidden = true;
+    giftBox.innerHTML = '<div class="gift-card"><span class="gift-bow" aria-hidden="true">🎁</span><p class="gift-k">' + (o.to ? esc(o.to) + ", bir hediyen var" : "Bir hediyen var") + '</p><h2 class="gift-h" id="gift-h"><em>' + esc(o.from) + '</em> sana hediye etti</h2>' +
+      '<div class="gift-meta"><span>' + esc(giftSentence(o)) + '</span><span>Usta: Yasir · Eve servis · Ödendi</span></div>' +
+      '<p class="fine">Hizmetlerimiz, tamamen gizlilik ve hijyen çerçevesinde gerçekleştirilmektedir.</p><button class="btn big" type="button" id="gift-ok">Hediyemi kabul ediyorum</button><button class="btn ghost" type="button" id="gift-back">Ben de birine hediye edeyim</button></div>';
+    giftBox.hidden = false;
+    document.getElementById("gift-ok").focus();
+    giftBox.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.id === "gift-ok") {
+        b.textContent = "Kabul edildi ✓"; b.disabled = true;
+        if (get(MUTE) !== "1") Drill.start();
+        setTimeout(function () { giftBox.hidden = true; history.replaceState(null, "", location.pathname + "#urunler"); }, 1400);
+      } else if (b.id === "gift-back") {
+        giftBox.hidden = true; if (get(MUTE) !== "1") Drill.start();
+        state.gift = true; state.done = false; renderBook(); show("randevu");
+      }
+    });
+    return true;
+  }
+  openGift();
   document.getElementById("legal-ok").addEventListener("click", function () {
     legal.hidden = true;
     if (get(MUTE) !== "1") Drill.start();
